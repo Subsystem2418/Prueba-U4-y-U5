@@ -1,5 +1,6 @@
 package cl.ufro.isoft.parking;
 
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
@@ -51,7 +52,7 @@ public class AgreementDiscountTest {
         // Un convenio desconocido, una tarifa negativa o un monto de compras negativo lanzan IllegalArgumentException.
         @Test
         void testInvalidAgreement() {
-            assertThrows(IllegalArgumentException.class, () -> new AgreementDiscount("UNKNOWN"));
+            assertThrows(IllegalArgumentException.class, () -> new AgreementDiscount("UnknownAgreement"));
             assertThrows(IllegalArgumentException.class, () -> new AgreementDiscount("STUDENT") {
                 @Override
                 public double getDiscountPercentage() {
